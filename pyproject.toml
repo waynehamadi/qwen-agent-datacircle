@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "qwen-agent-datacircle"
+version = "0.1.0"
+description = "Qwen-Agent tools for the Datacircle API: find the best GTM APIs"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+# qwen_agent imports numpy, soundfile, tqdm and dateutil, which its own minimal install leaves out (0.0.34).
+dependencies = ["qwen-agent>=0.0.15", "numpy", "python-dateutil", "soundfile", "tqdm"]
+keywords = ["qwen-agent", "qwen", "agents", "tools", "function-calling", "gtm", "api", "api-pricing", "b2b-data", "datacircle"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.urls]
+Homepage = "https://datacircle.dev"
+Documentation = "https://api.datacircle.dev/v1/openapi.json"
+Repository = "https://github.com/waynehamadi/qwen-agent-datacircle"
+
+[dependency-groups]
+test = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qwen_agent_datacircle"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "pyproject.toml"]
